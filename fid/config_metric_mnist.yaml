@@ -1,0 +1,36 @@
+# run_ids: [bd93a545ada340b599c92d7b08f33d98, a2da6b7a43a7454c884ab41fd890a9a3, de0b475a6646491d9bd52043535715bc]
+# run_ids: [bd93a545ada340b599c92d7b08f33d98, 189f1565ea7649dc91b314551ec6b446, 36f215f34d8643509b4b9660ef557c88]
+# run_ids: [595c32b234424067b4c6d4044e8eb5da]
+# 0 0.1 595c32b234424067b4c6d4044e8eb5da
+# 0.1 0.2 b561ed932c8448f09a25348656f0d2ea
+run_id: 021c700daf0d4cb4b8cd35b6503c04f8
+# run_id: 021c700daf0d4cb4b8cd35b6503c04f8
+# run_id: aa647d7f47f749299d62d6ff81bf2054
+# global_step: 1
+# change_points: [0.25, 0.99]
+# change_points: [0.25, 0.95]
+# change_points: [100.0]
+# last_model:
+dataset: mnist
+fid:
+  ft_extractor: inception
+  # ft_extractor: dino
+  # num_images_fid: 5000
+  num_images_fid: 50000
+  recompute_fid: False # Given the samples, recompute or not the fid
+generation:
+  solver: euler
+  # solver: dopri5
+  steps: 50
+  batch_size_gen: 128
+  # batch_size_gen: 1024
+  # batch_size_gen: 2048
+  ema: True
+  # global_steps: [32768, 65536, 131072] #if [], compute on all saved models
+  global_steps: [0, 1, 2, 3, 4, 5] #if [], compute on all saved models
+  # global_steps: [8192] #if [], compute on all saved models
+  # global_steps: [131072] #if [], compute on all saved models
+  #tmax: 0.9
+#force_name: 65k # can override the name... to avoid conflicts
+#explore_denoise: true
+#explore_denoise_debug: true
